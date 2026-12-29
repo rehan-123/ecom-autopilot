@@ -327,7 +327,7 @@ def test_bad_reports_are_rejected(mutate, message):
         ),
         (("Sharma IT", None, "ravi@sharmait.in", None), "domain:sharmait.in"),
         (
-            ("Sharma IT", None, "sharmait@example.com", "+91 98100 12345"),
+            ("Sharma IT", None, "sharmait@gmail.com", "+91 98100 12345"),
             "phone:9810012345",
         ),
         (("The Sharma IT Company Pvt. Ltd.", None, None, None), "name:sharmait"),
