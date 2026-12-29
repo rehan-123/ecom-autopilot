@@ -224,6 +224,23 @@ def test_only_approval_endpoints_mutate(client: TestClient):
         "/api/executions/{execution_id}/run",
         # Rebuilds derived state from the engines. Changes no business fact.
         "/api/refresh",
+        # Refurbished laptop business (api/laptops.py). Every route needs a
+        # login token and writes one append-only record plus its ledger event.
+        # None pays, publishes or transfers anything. The acquisition route
+        # records the owner's decision only after every gate check passes;
+        # paying the seller happens outside this system.
+        "/api/auth/login",
+        "/api/laptops/units",
+        "/api/laptops/units/{unit_id}/transitions",
+        "/api/laptops/units/{unit_id}/inspections",
+        "/api/laptops/units/{unit_id}/costs",
+        "/api/laptops/units/{unit_id}/acquisition/approve",
+        "/api/laptops/price-observations",
+        "/api/laptops/price-observations/import",
+        "/api/laptops/pricing/quote",
+        "/api/laptops/leads",
+        "/api/laptops/leads/import",
+        "/api/laptops/leads/{lead_id}/activities",
     }
     assert mutating <= allowed, f"undeclared mutating endpoint: {mutating - allowed}"
 

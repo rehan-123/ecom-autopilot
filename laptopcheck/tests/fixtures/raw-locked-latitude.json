@@ -1,0 +1,169 @@
+{
+ "rawFormat": "LaptopCheck.raw/1",
+ "simulated": true,
+ "collectedAt": "2026-12-07T10:00:00+05:30",
+ "isAdmin": true,
+ "collectionErrors": [],
+ "computerSystem": {
+  "Manufacturer": "Dell Inc.",
+  "Model": "Latitude 5400",
+  "SystemFamily": "ThinkPad T480",
+  "TotalPhysicalMemory": 17179869184,
+  "PartOfDomain": true,
+  "Domain": "corp.example"
+ },
+ "csProduct": {
+  "Name": "20L5S01400",
+  "Version": "",
+  "IdentifyingNumber": "7XKSIM2",
+  "Vendor": "LENOVO"
+ },
+ "bios": {
+  "Manufacturer": "Dell Inc.",
+  "SerialNumber": "7XKSIM2",
+  "SMBIOSBIOSVersion": "N24ET75W (1.50 )",
+  "ReleaseDate": "2023-05-10"
+ },
+ "processors": [
+  {
+   "Name": "Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz",
+   "NumberOfCores": 4,
+   "NumberOfLogicalProcessors": 8,
+   "MaxClockSpeed": 1896
+  }
+ ],
+ "memoryModules": [
+  {
+   "Capacity": 4294967296,
+   "Speed": 2400,
+   "ConfiguredClockSpeed": 2400,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M471A1K43CB1",
+   "DeviceLocator": "ChannelA-DIMM0"
+  }
+ ],
+ "memorySlots": 2,
+ "os": {
+  "Caption": "Microsoft Windows 11 Pro",
+  "Version": "10.0.26100",
+  "BuildNumber": "26100",
+  "OSArchitecture": "64-bit"
+ },
+ "video": [
+  {
+   "Name": "Intel(R) UHD Graphics 620",
+   "AdapterRAM": 1073741824,
+   "DriverVersion": "31.0.101.2111",
+   "CurrentHorizontalResolution": 1920,
+   "CurrentVerticalResolution": 1080
+  }
+ ],
+ "monitors": [
+  {
+   "Active": true,
+   "MaxHorizontalImageSize": 31,
+   "MaxVerticalImageSize": 17
+  }
+ ],
+ "physicalDisks": [
+  {
+   "DeviceId": "0",
+   "FriendlyName": "ST500LM034",
+   "Model": "ST500LM034",
+   "SerialNumber": "WCJSIM9",
+   "MediaType": "HDD",
+   "BusType": "SATA",
+   "Size": 500107862016,
+   "HealthStatus": "Warning",
+   "OperationalStatus": "OK"
+  }
+ ],
+ "diskReliability": [
+  {
+   "DeviceId": "0",
+   "Wear": null,
+   "Temperature": 45,
+   "TemperatureMax": 60,
+   "ReadErrorsTotal": 12,
+   "WriteErrorsTotal": 0,
+   "ReadErrorsUncorrected": 3,
+   "WriteErrorsUncorrected": 0,
+   "PowerOnHours": 21000
+  }
+ ],
+ "batteryReportXml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><BatteryReport xmlns=\"http://schemas.microsoft.com/battery/2012\"><Batteries><Battery><Id>01AV421</Id><Manufacturer>SMP</Manufacturer><Chemistry>LiP</Chemistry><DesignCapacity>24000</DesignCapacity><FullChargeCapacity>12000</FullChargeCapacity><CycleCount>140</CycleCount></Battery></Batteries></BatteryReport>",
+ "batteryWmi": null,
+ "batteryStatus": [
+  {
+   "BatteryStatus": 2,
+   "EstimatedChargeRemaining": 96
+  }
+ ],
+ "tpm": {
+  "TpmPresent": true,
+  "TpmReady": true,
+  "SpecVersion": "1.2, 2, 3",
+  "ManufacturerVersion": "7.85"
+ },
+ "secureBoot": "On",
+ "firmwareType": "UEFI",
+ "bitlocker": [
+  {
+   "MountPoint": "C:",
+   "ProtectionStatus": "Off",
+   "VolumeStatus": "FullyDecrypted"
+  }
+ ],
+ "dsregStatus": "             AzureAdJoined : YES\n              DomainJoined : YES\n                TenantName : Contoso Ltd",
+ "mdmEnrollments": [
+  {
+   "ProviderID": "MS DM Server",
+   "UPN": "it@contoso.example",
+   "EnrollmentType": 6
+  }
+ ],
+ "autopilot": {
+  "CloudAssignedTenantDomain": "contoso.example",
+  "CloudAssignedTenantId": "00000000-0000-0000-0000-000000000001"
+ },
+ "license": {
+  "LicenseStatus": 1,
+  "Description": "Windows(R) Operating System, OEM_DM channel",
+  "OemKeyInFirmware": true,
+  "OemKeyDescription": "[4.0] Professional OEM:DM"
+ },
+ "devices": {
+  "camera": [
+   {
+    "FriendlyName": "Integrated Camera",
+    "Status": "OK"
+   }
+  ],
+  "bluetooth": [
+   {
+    "FriendlyName": "Intel Wireless Bluetooth",
+    "Status": "OK"
+   }
+  ],
+  "audio": [
+   {
+    "FriendlyName": "Realtek High Definition Audio",
+    "Status": "OK"
+   }
+  ],
+  "wifi": [
+   {
+    "FriendlyName": "Intel Dual Band Wireless-AC 8265",
+    "Status": "Up"
+   }
+  ]
+ },
+ "events": {
+  "lookbackDays": 30,
+  "diskErrors": 4,
+  "wheaErrors": 0,
+  "unexpectedShutdowns": 0,
+  "memoryDiagnosticId": null,
+  "memoryDiagnosticAt": null
+ }
+}

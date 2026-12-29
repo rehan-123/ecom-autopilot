@@ -25,11 +25,12 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
 from catalog.enums import ComplianceResult
+from reference import loader as reference_loader
 from reference.loader import ReferenceDoc, VerificationState
 
 logger = logging.getLogger(__name__)
@@ -194,7 +195,8 @@ def evaluate(
 ) -> ComplianceOutcome:
     """Evaluate a product against a versioned compliance ruleset."""
     evidence = evidence or {}
-    now = now or datetime.now(UTC)
+    # One clock for every freshness check (see reference.loader.utc_now).
+    now = now or reference_loader.utc_now()
     notes: list[str] = []
 
     conflicts = detect_conflicts(evidence)

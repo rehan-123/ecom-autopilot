@@ -1,0 +1,438 @@
+{
+  "tool": {
+    "name": "LaptopCheck",
+    "version": "0.1.0",
+    "schemaVersion": "1.0"
+  },
+  "inventoryId": "LC-FIXTURE",
+  "generatedAt": "2026-12-07T02:29:33+05:30",
+  "simulated": true,
+  "references": {
+    "supplierRef": "",
+    "purchaseRef": ""
+  },
+  "device": {
+    "device": {
+      "manufacturer": "LENOVO",
+      "model": "ThinkPad T480",
+      "machineType": "20L5S01400",
+      "serialNumber": "PF1SIM01",
+      "biosVersion": "N24ET75W (1.50 )",
+      "biosDate": "2023-05-10"
+    },
+    "cpu": {
+      "name": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+      "vendor": "Intel",
+      "family": "Core i5",
+      "generation": 8,
+      "generationLabel": "8th Gen Intel Core i5",
+      "cores": 4,
+      "threads": 8,
+      "maxClockMHz": 1896
+    },
+    "memory": {
+      "totalGB": 16,
+      "slots": 2,
+      "modules": [
+        {
+          "slot": "ChannelA-DIMM0",
+          "sizeGB": 8.0,
+          "speedMTs": 2400,
+          "manufacturer": "Samsung",
+          "partNumber": "M471A1K43CB1"
+        },
+        {
+          "slot": "ChannelB-DIMM0",
+          "sizeGB": 8.0,
+          "speedMTs": 2400,
+          "manufacturer": "Samsung",
+          "partNumber": "M471A1K43CB1"
+        }
+      ]
+    },
+    "storage": [
+      {
+        "deviceId": "0",
+        "model": "SAMSUNG MZVLB256HAHQ-000L7",
+        "serialNumber": "S41GNX0M123456",
+        "type": "NVMe SSD",
+        "busType": "NVMe",
+        "sizeGB": 256,
+        "healthStatus": "Healthy",
+        "operationalStatus": "OK",
+        "wearPct": 6,
+        "temperatureC": 38,
+        "readErrorsUncorrected": 0,
+        "writeErrorsUncorrected": 0,
+        "powerOnHours": 5120,
+        "reliabilityCollected": true
+      }
+    ],
+    "display": {
+      "diagonalInches": 13.9,
+      "currentResolution": "1920 x 1080"
+    },
+    "gpu": [
+      {
+        "name": "Intel(R) UHD Graphics 620",
+        "driverVersion": "31.0.101.2111"
+      }
+    ],
+    "battery": {
+      "present": true,
+      "count": 2,
+      "designCapacity_mWh": 48000.0,
+      "fullCharge_mWh": 42000.0,
+      "healthPct": 87.5,
+      "wearPct": 12.0,
+      "cycleCount": 140,
+      "source": "powercfg battery report",
+      "batteries": [
+        {
+          "id": "01AV421",
+          "manufacturer": "SMP",
+          "chemistry": "LiP",
+          "designCapacity_mWh": 24000.0,
+          "fullCharge_mWh": 21600.0,
+          "cycleCount": 140
+        },
+        {
+          "id": "01AV422",
+          "manufacturer": "SMP",
+          "chemistry": "LiP",
+          "designCapacity_mWh": 24000.0,
+          "fullCharge_mWh": 20400.0,
+          "cycleCount": null
+        }
+      ],
+      "chargePct": 96
+    },
+    "security": {
+      "firmwareType": "UEFI",
+      "secureBoot": "On",
+      "tpm": "Present",
+      "tpmVersion": "2.0",
+      "bitlockerC": "Off",
+      "azureAdJoined": false,
+      "domainJoined": false,
+      "tenantName": null,
+      "mdmEnrollments": [],
+      "autopilotTenantDomain": null,
+      "autopilotTenantId": null
+    },
+    "license": {
+      "windowsActivated": true,
+      "licenseDescription": "Windows(R) Operating System, OEM_DM channel",
+      "oemKeyInFirmware": true,
+      "oemKeyDescription": "[4.0] Professional OEM:DM"
+    },
+    "os": {
+      "caption": "Microsoft Windows 11 Pro",
+      "version": "10.0.26100",
+      "build": "26100",
+      "architecture": "64-bit"
+    },
+    "health": {
+      "lookbackDays": 30,
+      "diskErrors": 0,
+      "wheaErrors": 0,
+      "unexpectedShutdowns": 0,
+      "memoryDiagnostic": "Passed",
+      "memoryDiagnosticAt": "2026-12-07T09:30:00"
+    },
+    "peripherals": {
+      "camera": "Detected, driver OK",
+      "bluetooth": "Detected, driver OK",
+      "audio": "Detected, driver OK",
+      "wifi": "Detected, driver problem"
+    },
+    "compatibility": {
+      "windows11": "Likely supported",
+      "note": "Indicative only. Confirm with Microsoft PC Health Check."
+    },
+    "collection": {
+      "collectedAt": "2026-12-07T10:00:00+05:30",
+      "isAdmin": true,
+      "simulated": true,
+      "errors": []
+    }
+  },
+  "checklist": {
+    "technician": "Test Tech",
+    "completedAt": "12/07/2026 10:20:00",
+    "items": [
+      {
+        "id": "display",
+        "short": "Display",
+        "label": "Display: no dead pixels, lines, flicker or heavy backlight bleed",
+        "category": "functional",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "keyboard",
+        "short": "Keyboard",
+        "label": "Keyboard: every key registers, backlight if fitted",
+        "category": "functional",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "touchpad",
+        "short": "Touchpad",
+        "label": "Touchpad, buttons and TrackPoint (if fitted)",
+        "category": "functional",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "charging",
+        "short": "Charging",
+        "label": "Charging with charger: LED on, percentage rises",
+        "category": "functional",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "wifi",
+        "short": "Wi-Fi",
+        "label": "Wi-Fi connects to a network and loads a page",
+        "category": "functional",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "usb_ports",
+        "short": "USB ports",
+        "label": "Every USB / USB-C port reads a test drive",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "video_out",
+        "short": "Video output",
+        "label": "HDMI / display output works",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "bluetooth",
+        "short": "Bluetooth",
+        "label": "Bluetooth pairs with a test device",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "webcam",
+        "short": "Webcam",
+        "label": "Webcam shows a clear image",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "speakers",
+        "short": "Speakers",
+        "label": "Speakers play clearly, no crackle",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "microphone",
+        "short": "Microphone",
+        "label": "Microphone picks up voice",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "audio_jack",
+        "short": "Headphone jack",
+        "label": "Headphone jack works",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "hinges",
+        "short": "Hinges",
+        "label": "Hinges hold the screen, no cracks",
+        "category": "functional",
+        "critical": false,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "bios_no_password",
+        "short": "No BIOS password",
+        "label": "BIOS: no supervisor or power-on password set",
+        "category": "security",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "absolute_off",
+        "short": "No Absolute lock",
+        "label": "BIOS: Absolute / Computrace persistence not activated by a previous owner",
+        "category": "security",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "oobe_no_org",
+        "short": "No organisation enrollment",
+        "label": "Clean install OOBE showed no organisation / remote management screen",
+        "category": "security",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "ownership_docs",
+        "short": "Ownership documented",
+        "label": "Ownership document (invoice / handover sheet) on file listing this serial",
+        "category": "security",
+        "critical": true,
+        "result": "Pass",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "lid",
+        "short": "Lid",
+        "label": "Lid (top cover)",
+        "category": "cosmetic",
+        "critical": false,
+        "result": "A",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "deck",
+        "short": "Palm rest",
+        "label": "Palm rest and keyboard deck",
+        "category": "cosmetic",
+        "critical": false,
+        "result": "A",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "screen_surface",
+        "short": "Screen surface",
+        "label": "Screen surface (scratches, keyboard marks)",
+        "category": "cosmetic",
+        "critical": false,
+        "result": "A",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "bezel",
+        "short": "Bezel",
+        "label": "Screen bezel",
+        "category": "cosmetic",
+        "critical": false,
+        "result": "A",
+        "note": "",
+        "verifiedBy": "technician"
+      },
+      {
+        "id": "bottom_case",
+        "short": "Bottom case",
+        "label": "Bottom case and feet",
+        "category": "cosmetic",
+        "critical": false,
+        "result": "B",
+        "note": "light scuffs",
+        "verifiedBy": "technician"
+      }
+    ]
+  },
+  "sanitizationRecords": [
+    {
+      "recordType": "SanitizationRecord",
+      "tool": {
+        "name": "LaptopCheck",
+        "version": "0.1.0",
+        "schemaVersion": "1.0"
+      },
+      "inventoryId": "LC-FIXTURE",
+      "deviceSerial": "PF1SIM01",
+      "authorizationRef": "2026-12-07T02:29:32+05:30",
+      "driveSerial": "S41GNX0M123456",
+      "driveModel": "",
+      "method": "NVMe-Sanitize-Crypto",
+      "methodLabel": "NVMe Sanitize (Crypto Erase)",
+      "nistCategory": "Purge",
+      "standardReference": "NIST SP 800-88",
+      "sanitizationTool": "vendor-tool",
+      "sanitizationToolVersion": "2.1",
+      "startedAt": null,
+      "completedAt": null,
+      "verificationMethod": "tool report",
+      "result": "Verified",
+      "evidence": [
+        {
+          "file": "wipe.log",
+          "sha256": "24C479B118DC8BD93556FE169BCC86E25347AB86C9794C448C094DD67FB8B5AD"
+        }
+      ],
+      "technician": "Test Tech",
+      "recordedAt": "2026-12-07T02:29:33+05:30"
+    }
+  ],
+  "assessment": {
+    "status": "Ready for final QC",
+    "saleReady": true,
+    "overallGrade": "B",
+    "cosmeticGrade": "B",
+    "batteryGrade": "A",
+    "blockers": [],
+    "repairs": [],
+    "advisories": [],
+    "sanitization": {
+      "driveSerial": "S41GNX0M123456",
+      "model": "SAMSUNG MZVLB256HAHQ-000L7",
+      "covered": true,
+      "method": "NVMe-Sanitize-Crypto",
+      "nistCategory": "Purge",
+      "completedAt": null
+    },
+    "gradingRules": "Overall grade = worst of cosmetic grade and battery grade. Final QC is always a human decision."
+  }
+}

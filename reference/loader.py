@@ -40,6 +40,16 @@ DEFAULT_REFERENCE_DIR = Path("data/reference")
 DEFAULT_MAX_AGE_DAYS = 90
 
 
+def utc_now() -> datetime:
+    """The clock used for reference-data freshness.
+
+    One named function so tests can pin it. Freshness checks compare against
+    the real clock in production; a test suite that read the real clock would
+    start failing the day its fixtures aged past ``DEFAULT_MAX_AGE_DAYS``.
+    """
+    return datetime.now(UTC)
+
+
 class VerificationState(StrEnum):
     """Whether a reference version may be relied upon."""
 
@@ -71,7 +81,7 @@ class ReferenceDoc:
     ) -> VerificationState:
         if self.last_verified_at is None:
             return VerificationState.UNVERIFIED
-        now = now or datetime.now(UTC)
+        now = now or utc_now()
         if now - self.last_verified_at > timedelta(days=max_age_days):
             return VerificationState.STALE
         return VerificationState.VERIFIED
@@ -180,7 +190,7 @@ class ReferenceStore:
     def latest(self, kind: str, *, as_of: datetime | None = None) -> ReferenceDoc:
         """The version in force at ``as_of``, newest ``effective_from`` first."""
         self._require_loaded()
-        as_of = as_of or datetime.now(UTC)
+        as_of = as_of or utc_now()
         candidates = [
             doc
             for (k, _), doc in self._docs.items()

@@ -46,6 +46,12 @@ from catalog.enums import (
     GSTStatus,
     HeadroomResult,
     IdentityConfidence,
+    LaptopCostKind,
+    LaptopStatus,
+    LeadActivityKind,
+    LeadKind,
+    LeadStage,
+    PriceObservationKind,
     RiskLevel,
     RiskTier,
     ScenarioName,
@@ -55,6 +61,7 @@ from catalog.enums import (
     SKUState,
     SupplierType,
     TransitionTrigger,
+    UserRole,
 )
 from database.types import DecimalText, JSONText, UTCDateTime, UUIDText
 
@@ -74,6 +81,15 @@ IMMUTABLE_TABLES: tuple[str, ...] = (
     "ai_invocation",
     "market_signal",
     "market_price_reference",
+    # Refurbished laptop business (schema v2)
+    "laptop_unit",
+    "laptop_status_transition",
+    "laptop_inspection",
+    "laptop_acquisition",
+    "laptop_cost",
+    "price_observation",
+    "crm_lead",
+    "crm_activity",
 )
 
 #: Tables rebuildable from the ledger. Safe to drop and recreate.
@@ -637,4 +653,178 @@ INDEXES: tuple[Index, ...] = (
     Index("ix_rate_card_marketplace", rate_card.c.marketplace, rate_card.c.version),
     Index("ix_tax_table_hsn", tax_table.c.hsn_code, tax_table.c.version),
     Index("ix_sku_current_state_state", sku_current_state.c.state),
+)
+
+
+# --------------------------------------------------------------------------
+# Refurbished laptop business (schema v2)
+#
+# Same tiers as above. Every table here is Tier 1 (append-only) except
+# app_user, whose password hash and active flag must be changeable. A unit's
+# current status is the latest row in laptop_status_transition; a lead's
+# current stage is its latest STAGE_CHANGED activity. Nothing is overwritten.
+# --------------------------------------------------------------------------
+
+laptop_unit = Table(
+    "laptop_unit",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    # Normalised manufacturer serial: upper case, no spaces. One row per device.
+    Column("serial", String(64), nullable=False),
+    Column("manufacturer", String(80), nullable=False),
+    Column("model", String(120), nullable=False),
+    Column("source_lead_id", UUIDText),
+    Column("created_by", String(160), nullable=False),
+    Column("created_at", UTCDateTime, nullable=False),
+    UniqueConstraint("serial", name="uq_laptop_unit_serial"),
+)
+
+laptop_status_transition = Table(
+    "laptop_status_transition",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("unit_id", UUIDText, ForeignKey("laptop_unit.id"), nullable=False),
+    Column("from_status", String(30)),
+    Column("to_status", String(30), nullable=False),
+    Column("reason", Text, nullable=False),
+    Column("actor", String(160), nullable=False),
+    Column("at", UTCDateTime, nullable=False),
+    _enum_check("to_status", LaptopStatus),
+    Index("ix_laptop_transition_unit", "unit_id", "at"),
+)
+
+laptop_inspection = Table(
+    "laptop_inspection",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("unit_id", UUIDText, ForeignKey("laptop_unit.id"), nullable=False),
+    Column("tool", String(40), nullable=False),
+    Column("tool_version", String(20), nullable=False),
+    Column("report_sha256", String(64), nullable=False),
+    Column("simulated", Boolean, nullable=False),
+    Column("cpu", String(160)),
+    Column("cpu_generation", Integer),
+    Column("ram_gb", Integer),
+    Column("storage_summary", String(200)),
+    Column("battery_health_pct", DecimalText),
+    Column("cosmetic_grade", String(1)),
+    Column("overall_grade", String(1)),
+    Column("check_status", String(40), nullable=False),
+    Column("sale_ready", Boolean, nullable=False),
+    Column("sanitization_covered", Boolean, nullable=False),
+    Column("blockers", JSONText, nullable=False, default=list),
+    Column("repairs", JSONText, nullable=False, default=list),
+    Column("report", JSONText, nullable=False, default=dict),
+    Column("inspected_at", String(40)),
+    Column("imported_by", String(160), nullable=False),
+    Column("imported_at", UTCDateTime, nullable=False),
+    UniqueConstraint("report_sha256", name="uq_laptop_inspection_report"),
+    Index("ix_laptop_inspection_unit", "unit_id", "imported_at"),
+)
+
+laptop_acquisition = Table(
+    "laptop_acquisition",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("unit_id", UUIDText, ForeignKey("laptop_unit.id"), nullable=False),
+    Column("lead_id", UUIDText),
+    Column("agreed_price", DecimalText, nullable=False),
+    Column("max_price", DecimalText),
+    Column("ownership_doc_ref", String(120), nullable=False),
+    Column("checks", JSONText, nullable=False, default=dict),
+    Column("price_override_reason", Text),
+    Column("approved_by", String(160), nullable=False),
+    Column("approved_at", UTCDateTime, nullable=False),
+    UniqueConstraint("unit_id", name="uq_laptop_acquisition_unit"),
+)
+
+laptop_cost = Table(
+    "laptop_cost",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("unit_id", UUIDText, ForeignKey("laptop_unit.id"), nullable=False),
+    Column("kind", String(20), nullable=False),
+    Column("amount", DecimalText, nullable=False),
+    Column("note", Text, nullable=False),
+    Column("recorded_by", String(160), nullable=False),
+    Column("recorded_at", UTCDateTime, nullable=False),
+    _enum_check("kind", LaptopCostKind),
+)
+
+price_observation = Table(
+    "price_observation",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("manufacturer", String(80), nullable=False),
+    Column("model_family", String(120), nullable=False),
+    Column("cpu_generation", Integer),
+    Column("ram_gb", Integer, nullable=False),
+    Column("storage_gb", Integer, nullable=False),
+    Column("grade", String(1)),
+    Column("price", DecimalText, nullable=False),
+    Column("kind", String(20), nullable=False),
+    # Where the price was seen: a URL, a dealer name and date, an invoice.
+    Column("source_ref", Text, nullable=False),
+    Column("observed_at", UTCDateTime, nullable=False),
+    Column("recorded_by", String(160), nullable=False),
+    Column("recorded_at", UTCDateTime, nullable=False),
+    _enum_check("kind", PriceObservationKind),
+    Index("ix_price_observation_family", "manufacturer", "model_family"),
+)
+
+crm_lead = Table(
+    "crm_lead",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("kind", String(20), nullable=False),
+    Column("company", String(200), nullable=False),
+    Column("dedupe_key", String(200), nullable=False),
+    Column("website", String(300)),
+    Column("city", String(80)),
+    Column("category", String(80)),
+    Column("contact_name", String(120)),
+    Column("designation", String(120)),
+    Column("email", String(200)),
+    Column("phone", String(40)),
+    # Where this lead came from. Required: an unexplained lead is not imported.
+    Column("source", Text, nullable=False),
+    Column("created_by", String(160), nullable=False),
+    Column("created_at", UTCDateTime, nullable=False),
+    _enum_check("kind", LeadKind),
+    UniqueConstraint("kind", "dedupe_key", name="uq_crm_lead_dedupe"),
+)
+
+crm_activity = Table(
+    "crm_activity",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("lead_id", UUIDText, ForeignKey("crm_lead.id"), nullable=False),
+    Column("kind", String(30), nullable=False),
+    Column("stage", String(20)),
+    Column("body", JSONText, nullable=False, default=dict),
+    Column("due_at", UTCDateTime),
+    Column("actor", String(160), nullable=False),
+    Column("at", UTCDateTime, nullable=False),
+    _enum_check("kind", LeadActivityKind),
+    CheckConstraint(
+        "stage IS NULL OR stage IN ("
+        + ", ".join(f"'{m.value}'" for m in LeadStage)
+        + ")",
+        name="ck_stage_valid",
+    ),
+    Index("ix_crm_activity_lead", "lead_id", "at"),
+)
+
+app_user = Table(
+    "app_user",
+    metadata,
+    Column("id", UUIDText, primary_key=True),
+    Column("username", String(60), nullable=False),
+    Column("password_hash", String(300), nullable=False),
+    Column("role", String(20), nullable=False),
+    Column("active", Boolean, nullable=False),
+    Column("created_at", UTCDateTime, nullable=False),
+    Column("updated_at", UTCDateTime, nullable=False),
+    _enum_check("role", UserRole),
+    UniqueConstraint("username", name="uq_app_user_username"),
 )

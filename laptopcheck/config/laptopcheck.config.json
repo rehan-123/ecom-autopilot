@@ -1,0 +1,239 @@
+{
+  "configVersion": "0.1.0",
+  "brandName": "Your Brand",
+  "standardReference": "NIST SP 800-88",
+  "grading": {
+    "battery": {
+      "goodMinHealthPct": 80,
+      "fairMinHealthPct": 60
+    },
+    "storage": {
+      "wearWarnPct": 70,
+      "wearFailPct": 90,
+      "maxTemperatureC": 70
+    },
+    "events": {
+      "lookbackDays": 30,
+      "diskErrorWarnCount": 1,
+      "wheaErrorWarnCount": 1,
+      "unexpectedShutdownWarnCount": 3
+    },
+    "recommendedMinRamGB": 8,
+    "minIntelGenerationForWindows11": 8
+  },
+  "checklist": [
+    {
+      "id": "display",
+      "short": "Display",
+      "label": "Display: no dead pixels, lines, flicker or heavy backlight bleed",
+      "category": "functional",
+      "critical": true,
+      "helper": "display"
+    },
+    {
+      "id": "keyboard",
+      "short": "Keyboard",
+      "label": "Keyboard: every key registers, backlight if fitted",
+      "category": "functional",
+      "critical": true,
+      "helper": "keyboard"
+    },
+    {
+      "id": "touchpad",
+      "short": "Touchpad",
+      "label": "Touchpad, buttons and TrackPoint (if fitted)",
+      "category": "functional",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "charging",
+      "short": "Charging",
+      "label": "Charging with charger: LED on, percentage rises",
+      "category": "functional",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "wifi",
+      "short": "Wi-Fi",
+      "label": "Wi-Fi connects to a network and loads a page",
+      "category": "functional",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "usb_ports",
+      "short": "USB ports",
+      "label": "Every USB / USB-C port reads a test drive",
+      "category": "functional",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "video_out",
+      "short": "Video output",
+      "label": "HDMI / display output works",
+      "category": "functional",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "bluetooth",
+      "short": "Bluetooth",
+      "label": "Bluetooth pairs with a test device",
+      "category": "functional",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "webcam",
+      "short": "Webcam",
+      "label": "Webcam shows a clear image",
+      "category": "functional",
+      "critical": false,
+      "helper": "camera"
+    },
+    {
+      "id": "speakers",
+      "short": "Speakers",
+      "label": "Speakers play clearly, no crackle",
+      "category": "functional",
+      "critical": false,
+      "helper": "speakers"
+    },
+    {
+      "id": "microphone",
+      "short": "Microphone",
+      "label": "Microphone picks up voice",
+      "category": "functional",
+      "critical": false,
+      "helper": "microphone"
+    },
+    {
+      "id": "audio_jack",
+      "short": "Headphone jack",
+      "label": "Headphone jack works",
+      "category": "functional",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "hinges",
+      "short": "Hinges",
+      "label": "Hinges hold the screen, no cracks",
+      "category": "functional",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "bios_no_password",
+      "short": "No BIOS password",
+      "label": "BIOS: no supervisor or power-on password set",
+      "category": "security",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "absolute_off",
+      "short": "No Absolute lock",
+      "label": "BIOS: Absolute / Computrace persistence not activated by a previous owner",
+      "category": "security",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "oobe_no_org",
+      "short": "No organisation enrollment",
+      "label": "Clean install OOBE showed no organisation / remote management screen",
+      "category": "security",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "ownership_docs",
+      "short": "Ownership documented",
+      "label": "Ownership document (invoice / handover sheet) on file listing this serial",
+      "category": "security",
+      "critical": true,
+      "helper": null
+    },
+    {
+      "id": "lid",
+      "short": "Lid",
+      "label": "Lid (top cover)",
+      "category": "cosmetic",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "deck",
+      "short": "Palm rest",
+      "label": "Palm rest and keyboard deck",
+      "category": "cosmetic",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "screen_surface",
+      "short": "Screen surface",
+      "label": "Screen surface (scratches, keyboard marks)",
+      "category": "cosmetic",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "bezel",
+      "short": "Bezel",
+      "label": "Screen bezel",
+      "category": "cosmetic",
+      "critical": false,
+      "helper": null
+    },
+    {
+      "id": "bottom_case",
+      "short": "Bottom case",
+      "label": "Bottom case and feet",
+      "category": "cosmetic",
+      "critical": false,
+      "helper": null
+    }
+  ],
+  "sanitizationMethods": [
+    {
+      "id": "NVMe-Sanitize-Crypto",
+      "label": "NVMe Sanitize (Crypto Erase)",
+      "nistCategory": "Purge"
+    },
+    {
+      "id": "NVMe-Sanitize-Block",
+      "label": "NVMe Sanitize (Block Erase)",
+      "nistCategory": "Purge"
+    },
+    {
+      "id": "ATA-Sanitize",
+      "label": "ATA Sanitize (Block or Crypto)",
+      "nistCategory": "Purge"
+    },
+    {
+      "id": "ATA-SecureErase-Enhanced",
+      "label": "ATA Secure Erase (Enhanced)",
+      "nistCategory": "Purge"
+    },
+    {
+      "id": "Overwrite-Verified-HDD",
+      "label": "Full overwrite with read-back verification (HDD only)",
+      "nistCategory": "Clear"
+    },
+    {
+      "id": "Physical-Destruction",
+      "label": "Physical destruction of the drive",
+      "nistCategory": "Destroy"
+    },
+    {
+      "id": "New-Replacement-Drive",
+      "label": "New replacement drive fitted (never held previous owner data)",
+      "nistCategory": "Not applicable"
+    }
+  ]
+}

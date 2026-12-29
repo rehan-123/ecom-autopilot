@@ -14,7 +14,7 @@ Verified in a clean virtualenv installing only from `pyproject.toml`:
 | Gate | Result |
 |---|---|
 | `python -m compileall` | pass |
-| `pytest` | **1029 passed** |
+| `pytest` | **1105 passed** |
 | `ruff check .` | clean |
 | `ruff format --check .` | clean |
 | `python tools/mutation_check.py` | 82 mutations, 81 caught, 1 inert control survived |
@@ -239,6 +239,53 @@ requires an APPROVED record — the API returns 409 otherwise, because the gate
 lives in `part2.execution` and HTTP cannot route around it. Every execution
 defaults to dry run. Tests assert no endpoint path can purchase, pay, publish
 or transfer.
+
+---
+
+## Refurbished laptop module (schema v2)
+
+The `laptops/` package and `api/laptops.py` handle refurbished-laptop stock,
+pricing and buying on the same foundations: append-only tables, the hash-chained ledger, Decimal
+money and human approval. `laptopcheck/` is the Windows intake tool that
+produces the inspection files the platform imports.
+
+| Piece | What it does |
+|---|---|
+| Units and status | One record per serial number; every status change from SOURCED to DISPATCHED is an append-only transition plus a ledger event |
+| Pricing engine | Maximum buy price from recorded price observations and an owner-set policy; no comparables means INSUFFICIENT_DATA |
+| Acquisition gate | Owner approval only when ownership document, serial check, lock check, inspection evidence, price ceiling and cash reserve all pass; refusals are recorded too |
+| LaptopCheck import | Validates the report, matches the serial, refuses simulated data for real stock; READY_FOR_SALE needs a clean, sanitized, non-simulated inspection |
+| CRM | Supplier and buyer leads with duplicate detection, CSV import (source required), activities, owner-approved outreach drafts, do-not-contact |
+| Login | PBKDF2 passwords, signed expiring tokens, lockout after repeated failures; every laptop route requires a token |
+| Screens | Laptop stock, one-laptop view (status moves offered by the rules, LaptopCheck upload, costs, acquisition form), prices with a quote calculator and CSV import, leads with CSV import and activity log |
+
+**Nothing here moves money.** Approving an acquisition records the owner's
+decision; paying the seller happens outside the system.
+
+### Setting it up
+
+```bash
+python main.py init-db                          # a NEW database: v1 files are refused, not altered
+export LAPTOP_AUTH_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+python -m laptops create-user --username rehan --role OWNER
+# Fill in every value in data/laptops/pricing_policy.yaml, then:
+python -m laptops check-policy
+python -m uvicorn api.app:app --port 8000      # then POST /api/auth/login
+```
+
+**On Windows, one click:** put `deploy/windows/LaptopPlatform.ps1` and
+`Setup-LaptopPlatform.cmd` in one folder, the code zip and CSVs in Downloads,
+and double-click `Setup-LaptopPlatform.cmd`. No admin rights needed: it installs
+Python and Node for your user only (installers verified), asks your pricing
+numbers and password once, imports the CSVs once, starts everything on
+127.0.0.1 and opens the browser. Re-running it is safe; a new zip upgrades the
+code and keeps your database and policy. `Start Laptop Platform.cmd` and
+`Stop Laptop Platform.cmd` appear in `%USERPROFILE%\LaptopBusiness`.
+
+LaptopCheck runs on the laptop being inspected (Windows PowerShell 5.1 or 7):
+copy `laptopcheck/` to a USB stick and run `Start-LaptopCheck.cmd`, or
+`LaptopCheck.ps1` for options. Its own tests:
+`pwsh -NoProfile -File laptopcheck/tests/Run-Tests.ps1`.
 
 ---
 
@@ -485,7 +532,7 @@ ecom-autopilot-part2/
 │
 ├── config/settings.yaml
 ├── data/reference/      versioned reference data
-├── tests/               1029 tests across 22 modules
+├── tests/               1105 tests across 23 modules
 └── tools/  mutation_check.py, project_files.py
 ```
 
@@ -745,7 +792,7 @@ installed dependencies.
 
 ## Testing
 
-**1029 tests across twenty-two modules.**
+**1105 tests across twenty-three modules.**
 
 | Module | Tests | Covers |
 |---|---|---|
@@ -765,12 +812,13 @@ installed dependencies.
 | `test_compliance_evidence.py` | 20 | 2D: missing compliance evidence never becomes PASS |
 | `test_economics_evidence.py` | 23 | 2C: missing economics inputs never become confirmed zero |
 | `test_economics.py` | 56 | Landed cost, economics, scenarios, gates, scoring, risk, compliance |
-| `test_append_only.py` | 51 | UPDATE/DELETE rejection, offer history, transition immutability |
+| `test_append_only.py` | 75 | UPDATE/DELETE rejection, offer history, transition immutability |
 | `test_schemas.py` | 44 | Enums, bounds, timezone rules, cross-field business rules |
 | `test_replay.py` | 22 | Replay determinism, point-in-time reconstruction |
 | `test_audit_remediation.py` | 21 | Ledger concurrency, terminal-state guard, backfill ordering |
 | `test_ledger.py` | 19 | Append, ordering, hash chain, tamper detection |
 | `test_database.py` | 18 | Init, idempotency, foreign keys, monetary round-trips |
+| `test_laptops.py` | 52 | Laptop pricing, acquisition gate, status rules, LaptopCheck intake, CRM, login, API |
 
 **Property tests** hold for every input: higher landed cost cannot improve
 margin; `worst ≤ expected ≤ best`; missing ITC cannot improve economics;

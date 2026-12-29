@@ -222,9 +222,95 @@ class EventType(StrEnum):
     AI_INVOKED = "AI_INVOKED"
     APPROVAL_RECORDED = "APPROVAL_RECORDED"
     ERROR = "ERROR"
+    # Refurbished laptop business (schema v2)
+    LAPTOP_UNIT_REGISTERED = "LAPTOP_UNIT_REGISTERED"
+    LAPTOP_STATUS_CHANGED = "LAPTOP_STATUS_CHANGED"
+    LAPTOP_INSPECTION_IMPORTED = "LAPTOP_INSPECTION_IMPORTED"
+    LAPTOP_ACQUISITION_APPROVED = "LAPTOP_ACQUISITION_APPROVED"
+    LAPTOP_ACQUISITION_REFUSED = "LAPTOP_ACQUISITION_REFUSED"
+    LAPTOP_COST_RECORDED = "LAPTOP_COST_RECORDED"
+    PRICE_OBSERVATION_RECORDED = "PRICE_OBSERVATION_RECORDED"
+    CRM_LEAD_CREATED = "CRM_LEAD_CREATED"
+    CRM_ACTIVITY_RECORDED = "CRM_ACTIVITY_RECORDED"
+    USER_CREATED = "USER_CREATED"
 
 
 class ActorKind(StrEnum):
     SYSTEM = "SYSTEM"
     HUMAN = "HUMAN"
     AI = "AI"
+
+
+# --------------------------------------------------------------------------
+# Refurbished laptop business
+# --------------------------------------------------------------------------
+
+
+class LaptopStatus(StrEnum):
+    """Where one physical laptop is in its life. Order follows the flow."""
+
+    SOURCED = "SOURCED"
+    QUOTED = "QUOTED"
+    APPROVED = "APPROVED"
+    PURCHASED = "PURCHASED"
+    RECEIVED = "RECEIVED"
+    INSPECTION = "INSPECTION"
+    REPAIR = "REPAIR"
+    SANITIZATION = "SANITIZATION"
+    QUALITY_CONTROL = "QUALITY_CONTROL"
+    READY_FOR_SALE = "READY_FOR_SALE"
+    LISTED = "LISTED"
+    RESERVED = "RESERVED"
+    SOLD = "SOLD"
+    DISPATCHED = "DISPATCHED"
+    RETURNED = "RETURNED"
+    REJECTED = "REJECTED"
+
+
+class LaptopCostKind(StrEnum):
+    REPAIR = "REPAIR"
+    PART = "PART"
+    LOGISTICS = "LOGISTICS"
+    PACKAGING = "PACKAGING"
+    OTHER = "OTHER"
+
+
+class PriceObservationKind(StrEnum):
+    """How a price was observed. A listed price is an asking price, not a sale."""
+
+    LISTED_PRICE = "LISTED_PRICE"
+    SOLD_PRICE = "SOLD_PRICE"
+    DEALER_QUOTE = "DEALER_QUOTE"
+    OWN_SALE = "OWN_SALE"
+
+
+class LeadKind(StrEnum):
+    SUPPLIER = "SUPPLIER"
+    BUYER = "BUYER"
+
+
+class LeadStage(StrEnum):
+    NEW = "NEW"
+    CONTACTED = "CONTACTED"
+    RESPONDED = "RESPONDED"
+    QUALIFIED = "QUALIFIED"
+    QUOTED = "QUOTED"
+    WON = "WON"
+    LOST = "LOST"
+    DO_NOT_CONTACT = "DO_NOT_CONTACT"
+
+
+class LeadActivityKind(StrEnum):
+    NOTE = "NOTE"
+    STAGE_CHANGED = "STAGE_CHANGED"
+    CONTACT_UPDATED = "CONTACT_UPDATED"
+    OUTREACH_DRAFTED = "OUTREACH_DRAFTED"
+    OUTREACH_APPROVED = "OUTREACH_APPROVED"
+    REPLY_RECEIVED = "REPLY_RECEIVED"
+    QUOTE_RECEIVED = "QUOTE_RECEIVED"
+    FOLLOW_UP_SCHEDULED = "FOLLOW_UP_SCHEDULED"
+
+
+class UserRole(StrEnum):
+    OWNER = "OWNER"
+    TECHNICIAN = "TECHNICIAN"

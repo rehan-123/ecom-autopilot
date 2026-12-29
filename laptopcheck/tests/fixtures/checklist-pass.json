@@ -1,0 +1,94 @@
+{
+ "technician": "Test Tech",
+ "completedAt": "2026-12-07T10:20:00+05:30",
+ "items": {
+  "display": {
+   "result": "Pass",
+   "note": ""
+  },
+  "keyboard": {
+   "result": "Pass",
+   "note": ""
+  },
+  "touchpad": {
+   "result": "Pass",
+   "note": ""
+  },
+  "charging": {
+   "result": "Pass",
+   "note": ""
+  },
+  "wifi": {
+   "result": "Pass",
+   "note": ""
+  },
+  "usb_ports": {
+   "result": "Pass",
+   "note": ""
+  },
+  "video_out": {
+   "result": "Pass",
+   "note": ""
+  },
+  "bluetooth": {
+   "result": "Pass",
+   "note": ""
+  },
+  "webcam": {
+   "result": "Pass",
+   "note": ""
+  },
+  "speakers": {
+   "result": "Pass",
+   "note": ""
+  },
+  "microphone": {
+   "result": "Pass",
+   "note": ""
+  },
+  "audio_jack": {
+   "result": "Pass",
+   "note": ""
+  },
+  "hinges": {
+   "result": "Pass",
+   "note": ""
+  },
+  "bios_no_password": {
+   "result": "Pass",
+   "note": ""
+  },
+  "absolute_off": {
+   "result": "Pass",
+   "note": ""
+  },
+  "oobe_no_org": {
+   "result": "Pass",
+   "note": ""
+  },
+  "ownership_docs": {
+   "result": "Pass",
+   "note": ""
+  },
+  "lid": {
+   "result": "A",
+   "note": ""
+  },
+  "deck": {
+   "result": "A",
+   "note": ""
+  },
+  "screen_surface": {
+   "result": "A",
+   "note": ""
+  },
+  "bezel": {
+   "result": "A",
+   "note": ""
+  },
+  "bottom_case": {
+   "result": "B",
+   "note": "light scuffs"
+  }
+ }
+}

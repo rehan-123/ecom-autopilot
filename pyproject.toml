@@ -57,6 +57,7 @@ packages = [
     "research",
     "signals",
     "research", "sourcing",
+    "laptops",
     "sources",
 ]
 
@@ -157,6 +158,13 @@ ignore = [
 #   idiom, not an accidental call. Rewriting it would break injection, which
 #   is what makes the endpoints testable.
 "api/app.py" = ["B008", "PLR0917"]
+# api/laptops.py: same FastAPI idiom. ARG001: `user` parameters exist to force
+#   the login dependency on every route even where the handler does not read it.
+"api/laptops.py" = ["B008", "ARG001"]
+# PLR0912/PLR0915: `quote` is the pricing procedure read top to bottom --
+#   match, choose a basis, subtract costs, score risk. Splitting it would hide
+#   the order the owner needs to audit.
+"laptops/pricing.py" = ["PLR0912", "PLR0915"]
 # PLR0917: FastAPI declares query parameters as function arguments. A filter
 #   endpoint legitimately has several, and bundling them into a model would
 #   change the wire format for no gain.
@@ -185,6 +193,7 @@ known-first-party = [
     "catalog", "compliance", "database", "decisions", "discovery", "econ",
     "api", "execution", "ledger", "llm", "marketplace", "part2", "reference", "reports", "signals",
     "research", "sourcing",
+    "laptops",
     "sources",
     "tools",
 ]

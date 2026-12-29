@@ -288,4 +288,136 @@ def populated(engine: Engine, catalog, events, supplier, product, sku) -> dict:
             )
         )
 
+    # Laptop business tables (schema v2): one row each so the append-only
+    # guards in test_append_only have something to refuse.
+    from database.tables import (
+        crm_activity,
+        crm_lead,
+        laptop_acquisition,
+        laptop_cost,
+        laptop_inspection,
+        laptop_status_transition,
+        laptop_unit,
+        price_observation,
+    )
+
+    unit_id, lead_id = _uuid.uuid4(), _uuid.uuid4()
+    with engine.begin() as conn:
+        conn.execute(
+            insert(laptop_unit).values(
+                id=unit_id,
+                serial="PF1TEST1",
+                manufacturer="LENOVO",
+                model="ThinkPad T480",
+                created_by="test",
+                created_at=now,
+            )
+        )
+        conn.execute(
+            insert(laptop_status_transition).values(
+                id=_uuid.uuid4(),
+                unit_id=unit_id,
+                from_status=None,
+                to_status="SOURCED",
+                reason="fixture",
+                actor="test",
+                at=now,
+            )
+        )
+        conn.execute(
+            insert(laptop_inspection).values(
+                id=_uuid.uuid4(),
+                unit_id=unit_id,
+                tool="LaptopCheck",
+                tool_version="0.1.0",
+                report_sha256="0" * 64,
+                simulated=True,
+                check_status="On hold",
+                sale_ready=False,
+                sanitization_covered=False,
+                blockers=[],
+                repairs=[],
+                report={},
+                imported_by="test",
+                imported_at=now,
+            )
+        )
+        conn.execute(
+            insert(laptop_acquisition).values(
+                id=_uuid.uuid4(),
+                unit_id=unit_id,
+                agreed_price=Decimal("10000"),
+                ownership_doc_ref="INV-1",
+                checks={},
+                approved_by="test",
+                approved_at=now,
+            )
+        )
+        conn.execute(
+            insert(laptop_cost).values(
+                id=_uuid.uuid4(),
+                unit_id=unit_id,
+                kind="PART",
+                amount=Decimal("1500"),
+                note="battery",
+                recorded_by="test",
+                recorded_at=now,
+            )
+        )
+        conn.execute(
+            insert(price_observation).values(
+                id=_uuid.uuid4(),
+                manufacturer="LENOVO",
+                model_family="THINKPAD T480",
+                cpu_generation=8,
+                ram_gb=8,
+                storage_gb=256,
+                grade="B",
+                price=Decimal("18500"),
+                kind="LISTED_PRICE",
+                source_ref="fixture",
+                observed_at=now,
+                recorded_by="test",
+                recorded_at=now,
+            )
+        )
+        conn.execute(
+            insert(crm_lead).values(
+                id=lead_id,
+                kind="SUPPLIER",
+                company="Fixture Traders",
+                dedupe_key="name:fixturetraders",
+                source="fixture",
+                created_by="test",
+                created_at=now,
+            )
+        )
+        conn.execute(
+            insert(crm_activity).values(
+                id=_uuid.uuid4(),
+                lead_id=lead_id,
+                kind="NOTE",
+                body={"text": "fixture"},
+                actor="test",
+                at=now,
+            )
+        )
+
     return {"supplier": supplier, "product": product, "sku": sku, "offer": offer}
+
+
+# --------------------------------------------------------------------------
+# Pinned clock for reference-data freshness
+# --------------------------------------------------------------------------
+
+#: The fixtures were last verified on 2026-08-23. Pinning "now" inside the
+#: 90-day window keeps freshness tests about behaviour, not about the calendar.
+#: Tests that exercise staleness pass their own ``now`` explicitly.
+PINNED_REFERENCE_NOW = datetime(2026, 9, 1, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def _pin_reference_clock(monkeypatch):
+    import reference.loader as _loader
+
+    monkeypatch.setattr(_loader, "utc_now", lambda: PINNED_REFERENCE_NOW)

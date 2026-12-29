@@ -1,0 +1,32 @@
+# Laptop pricing policy: YOUR business assumptions, in rupees and percent.
+#
+# Every value starts blank on purpose. The pricing engine refuses to price
+# anything until all of them are filled in, the same way unverified reference
+# data is refused elsewhere in this repository. Nobody but you can know these.
+#
+# Change `version` whenever you change a value: every quote records the
+# version it used, so old decisions stay explainable.
+
+version: null
+
+# Typical spend per laptop before sale (Rs)
+refurbishment_cost: null     # cleaning, thermal paste, small parts
+logistics_cost: null         # pickup and delivery
+packaging_cost: null         # box, foam, charger bag
+
+# Percent of the selling price (e.g. 2.5 means 2.5%)
+selling_fee_pct: null        # marketplace or listing fees; 0 for direct sales
+payment_fee_pct: null        # payment provider charges
+warranty_reserve_pct: null   # set aside for warranty repairs
+
+return_reserve: null         # Rs set aside per unit for returns
+target_contribution: null    # Rs you want to earn per laptop, minimum
+
+# Asking prices are higher than what buyers pay. 0.90 means buyers typically
+# pay 90% of the listed price. Replace with your own sales data when you have it.
+listing_to_sale_ratio: null
+
+negotiation_margin_pct: null # open this much below the maximum (e.g. 8)
+rounding_step: null          # round buy prices down to this (e.g. 100)
+max_observation_age_days: null  # ignore price observations older than this (e.g. 45)
+min_cash_reserve: null       # never let a purchase take cash below this (Rs)

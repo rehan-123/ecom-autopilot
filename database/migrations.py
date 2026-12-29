@@ -30,11 +30,41 @@ from database.tables import (
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SCHEMA_DESCRIPTION = (
     "Milestone 1: catalog entities, versioned reference data, assessment "
-    "structures, append-only audit ledger, projections"
+    "structures, append-only audit ledger, projections. "
+    "v2: refurbished laptop units, inspections, acquisitions, costs, price "
+    "observations, CRM leads and activities, application users"
 )
+
+#: An event type added in v2. Its presence in the audit_event CHECK constraint
+#: proves the ledger table was created by v2 or later.
+_V2_MARKER_EVENT = "LAPTOP_UNIT_REGISTERED"
+
+
+class SchemaUpgradeRequired(RuntimeError):
+    """The database predates a change SQLite cannot apply in place."""
+
+
+def _guard_ledger_constraint(conn: Connection) -> None:
+    """Refuse to extend a v1 ledger whose CHECK cannot accept v2 event types.
+
+    SQLite cannot alter a CHECK constraint, and rebuilding the hash-chained
+    audit_event table in place is not something to do silently. A v1 database
+    keeps working with v1 code; laptop features need a new database file.
+    """
+    row = conn.execute(
+        text("SELECT sql FROM sqlite_master WHERE type='table' AND name='audit_event'")
+    ).first()
+    if row is None or row[0] is None:
+        return
+    if _V2_MARKER_EVENT not in row[0]:
+        raise SchemaUpgradeRequired(
+            "This database was created by schema v1 and its audit ledger cannot "
+            "record laptop events. Back it up, then create a new database file "
+            "with `python main.py init-db` pointing at a new path."
+        )
 
 
 def _trigger_names(table: str) -> tuple[str, str]:
@@ -110,6 +140,7 @@ def init_db(engine: Engine) -> dict[str, object]:
     records the schema version. Returns a summary for the CLI to print.
     """
     with engine.begin() as conn:
+        _guard_ledger_constraint(conn)
         metadata.create_all(bind=conn, checkfirst=True)
         triggers = install_immutability_triggers(conn)
         indexes = create_indexes(conn)

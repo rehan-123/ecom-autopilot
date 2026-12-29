@@ -85,6 +85,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Refurbished laptop business routes. Every route requires a login token, and
+# none moves money; see api/laptops.py.
+# Routes are added individually rather than with include_router: newer FastAPI
+# releases wrap an included router in a lazy object without a `.path`, and the
+# safety tests inspect every route's path and methods.
+from api.laptops import router as laptops_router  # noqa: E402
+
+app.router.routes.extend(laptops_router.routes)
+
 
 def service() -> DomainService:
     return get_service()
